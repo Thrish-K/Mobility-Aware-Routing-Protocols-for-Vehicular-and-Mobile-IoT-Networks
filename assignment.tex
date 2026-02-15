@@ -1,0 +1,355 @@
+\documentclass[12pt]{article}
+
+% --------------------
+% Basic Packages
+% --------------------
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{adjustbox}
+\usepackage{array}
+\usepackage{ragged2e}
+
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+
+\onehalfspacing
+
+% --------------------
+% Title and Author
+% --------------------
+\title{ Mobility-Aware Routing Protocols for Vehicular 
+and Mobile IoT Networks}
+\author{Thrishna Katamaneni}
+\date{}
+
+\begin{document}
+	\maketitle
+	
+	\section{Introduction}
+
+    Wireless communication networks have become crucial in mobile scenarios, for instance vehicular networks and the mobile Internet of Things (IoT), because of the continuous and random change of their network nodes’ positions. This kind of mobility induces highly dynamic changes on the network’s topology, which subsequently makes data transmission and reception quite challenging due to the constantly changing links. There are many existing and potential applications for mobile wireless networks, such as ITS (Intelligent Transportation Systems), smart cities and IoT, all requiring real-time information transmission. For mobile wireless networks, providing reliable and real-time data transmission is extremely important for its potential applications. Hence, efficient routing protocols in such networks should be developed \cite{Dutta2024}.
+
+        \subsection{Mobility in Vehicular and Mobile IoT Networks}
+
+        A vehicular network is one in which the nodes are moving at varying speeds in different directions. Their movement depends on factors like traffic, road structure etc. Because of this high mobility, the network topology changes very frequently and as a result, the links between the nodes are short lived. Hence, the routing protocol in such a highly dynamic environment should adapt quickly to maintain the network connectivity as well as to ensure the reliable transfer of data \cite{Sohail2023}.
+
+        Like in vehicular networks, mobile IoT networks have to deal with the mobility of devices – but there are some differences. A wearable device or a handheld gadget with sensors doesn't necessarily move around in the same (predictable) patterns as a vehicle. Yet these things still need to communicate with each other and with back-end servers; they just do it while on the go. This presents special challenges when you're designing ways for them to send messages to one another efficiently: these gadgets are both constantly shifting their locations and working under strict limits on power and processing capacity \cite{Shah2021}.
+
+        \subsection{Limitations of Traditional Routing Approaches}
+
+        Traditional routing protocols are mainly designed for static or low-mobility networks. In these networks, the topology changes infrequently. Periodic route discovery and maintenance are used in the traditional routing protocols. This assumes that links are relatively stable. However, in highly mobile environments, this assumption is not true anymore. Therefore, frequent link failures and high control overhead are common problems associated with traditional routing protocols when used in highly mobile environments \cite{Sirmollo2021}.
+
+        With the rise of vehicular ad-hoc networks (VANET) and the Internet of Things (IoT), there is an increasing need for intelligent routing protocols. In traditional routing protocols, each node exchanges routing information with its neighbours on a regular basis. While this may work well in small networks, it can cause problems such as congestion, delay and excessive energy consumption in large ones. This is particularly true for networks where things are moving around – like a VANET or IoT network.It is difficult for traditional routing protocols to deal with the challenges presented by mobility in these kinds of networks; therefore, new strategies are needed that take mobility into consideration when making routing decisions \cite{Darabkh2022}.
+
+        \subsection{Motivation and Scope of Mobility-Aware Routing}
+
+        Mobility-aware routing protocols have been proposed to enhance the performance of traditional routing protocols. In these protocols, routing decisions are made based on the knowledge of the mobility of the nodes. The information used for routing decisions includes, but is not limited to, the speed of the nodes, their direction of motion, location and past history of their mobility. Mobility-aware routing protocols adapt their routing decisions according to the changing mobility pattern of the nodes, which results in selecting more stable routes than traditional routing protocols \cite{Sirmollo2021}.
+
+        The need for mobility aware routing protocols extends to both Vehicular Ad Hoc Networks (VANETs) as well as Mobile Internet of Things (IoT). In VANETs the main focus is on obtaining real-time information from high mobility vehicles, while in Mobile IoT the main focus is on energy efficient scalable routing. However, mobility aware routing is crucial in both types of networks and will be essential for providing real-time services for next generation VANET as well as IoT applications. This Chapter explains the requirements of mobility aware routing protocols, the challenges associated with these protocols, and future directions related to this area. We will discuss the state-of-the-art mobility aware routing approaches that can be used in VANET as well as IoT environments \cite{Saoud2024959}.
+
+	\section{Background and Conceptual Foundations}
+
+    The section provides an overview of mobility-aware routing in vehicular networks, IoT, and mobile IoT networks. This includes how mobility affects wireless communication systems, basic network architecture and how these factors influence routing in a variety of scenarios.
+
+        \subsection{Mobility in Wireless Networks}
+
+        Mobility refers to the condition of network nodes being in constant motion while still communicating. When wireless networks are involved, this can lead to a change in the network’s topology. This may cause any one (or all) of the following: Links may not be up all of the time, Routes may not be available for use (because the links are down), Routes may change unexpectedly (due to the changing network topology). This means that any wireless network employing wireless communication should make sure that its routing protocols take mobility into account \cite{Sirmollo2021}. In networks where high-speed mobility is a common occurrence (like vehicular networks) the potential for a breakdown in communication is even greater than it is in other types of wireless networks.
+
+        Most traditional routing protocols work well when the nodes in a network don't move around much or at all. But if there is constant movement, these protocols may not be able to find the best path for data packets very efficiently. Because of this, a new type of routing protocol was created that takes into account how fast each node is going, which direction(s) it's headed, and how far apart they are from one another– all things that can change quickly \cite{Sohail2023}. With this extra information, routes can be more stable even when everything around them is constantly in motion!
+
+        \subsection{Vehicular Ad Hoc Networks Fundamentals}
+
+        Vehicular Ad Hoc Networks (VANETs) are decentralized wireless networks that consist of vehicles and roadside units. Vehicles and roadside units communicate through short-range wireless communication to exchange information that can be used for safety, traffic management, and providing information to the drivers. The main characteristics of VANETs are high mobility of the vehicles and constantly changing network topology \cite{Kazi2025}. The links between vehicles are frequently broken due to the high speed of the vehicles and varying traffic density.
+
+        VANET routing is complex due to the intermittence of network availability, particularly in scenarios with low vehicle density. The difficulty in establishing stable routes in such dynamic environments explains why most routing protocols for VANET make use of geographic information, the patterns of vehicle mobility, as well as context awareness in real time \cite{Dutta2024}. It is the latter three aspects that draw the research attention to exploring efficient mobility aware routing mechanisms for VANET.
+
+        \subsection{Mobile Internet of Things and Routing Challenges}
+
+        The Mobile Internet of Things consists of wearable devices, mobile health sensors, and smart transportation sensors, all of which are both sensing and computing devices. They are also highly mobile. This last characteristic differentiates them from static IoT devices that don’t move around much if at all. The fact that mobile IoT devices are constantly on the go creates special challenges for network administrators who have to deal with changing topology and limited resources on these devices \cite{Shah2021}.
+
+        Routing protocols designed for traditional wireless sensor networks (WSNs) such as RPL have been widely used in IoT applications that involve low power and static networks. However, when IoT devices are mobile, the existing protocols are not efficient. They suffer from issues like high packet losses, increased routing overhead, and unnecessary energy expenditure as the network dynamics change constantly \cite{Darabkh2022}. Enhancements to existing protocols are needed so that they can adapt to changing network conditions, ensure reliable data delivery, and extend the network's lifetime.
+
+        \subsection{Core Concepts in Mobility-Aware Routing}
+
+        Mobility-aware routing protocols employ a range of additional information about the network beyond basic connectivity to inform their routing decisions. Key strategies used by these protocols include link stability estimation, mobility prediction, and adaptive route maintenance \cite{Kandali202274318}. The idea behind all of these techniques is that knowledge of a wireless node's past, present and future mobility patterns can help in choosing routes that have a lower probability of breaking due to node movement.
+
+        Recent approaches have also integrated machine learning and software defined networking to improve routing decisions based on past history of the vehicular or IoT device mobility \cite{Ali2024}. Such integration of intelligent techniques helps improve the routing decisions and overall performance of the routing protocol.
+
+	\section{Core Concepts and Approaches}
+
+    This section reviews some important ideas that have been used when making wireless networks for cars or IoT devices more mobile-aware. It also describes how the need to allow for movement has led to changes in the way messages are passed around (routing)– as well as various techniques researchers have come up with in order to improve this process.
+
+        \subsection{Position and Geography-Based Routing Approaches}
+
+        Position-based routing protocols make use of the location information of nodes to route packets to the destination. In the context of vehicular networks, this approach appears feasible due to the availability of GPS devices that provide location information. The basic idea of this approach is to forward packets on the basis of the distance, direction, and position of the destination relative to the intermediate forwarding node \cite{Sohail2023}. The advantage of this class of routing protocols is that they reduce routing overhead as the end-to-end path does not need to be maintained.
+
+        Geographic routing is a suitable candidate for highly dynamic networks as it can adapt to the changing network topology. However, in sparse networks it may fail to find the next forwarding node \cite{Kazi2025}. Although this is a limitation of the geographic routing approach it remains the core of the mobility-aware routing protocols designed for vehicular communications.
+
+        \subsection{Mobility Prediction and Link Stability-Based Routing}
+
+        Mobility prediction-based routing protocols attempt to predict the future mobility pattern of mobile nodes. In this approach various parameters like node speed, direction, acceleration and past history of movement are considered in predicting the link availability time between any two nodes \cite{Sirmollo2021}. Routes that are expected to last longer are preferred over routes with minimum expiry time. Hence by selecting routes that are more stable for a longer duration, route breaks can be minimized.
+
+        Link stability estimation is an important topic in wireless networks that consist of fast moving objects (like vehicular ad hoc networks) as well as in mobile IoT networks. A stable link ensures successful packet transmission. Thus, by selecting stable links for routing purposes, the packet delivery ratio can be improved while reducing the number of retransmissions required to deliver a packet correctly at the destination. In fact, the need to estimate link stability is more pressing when there is a random movement of nodes at varying speeds \cite{Wong2025}
+    
+        \subsection{Machine Learning and Intelligent Routing Techniques}
+    
+        There has been a growing interest in the use of machine learning (ML) for routing protocols in VANETs. These protocols employ various ML concepts to enhance their adaptiveness and flexibility. They make use of real-time data such as the mobility of vehicles, traffic density and historical information about the routes to choose the optimal route from source to destination \cite{Kandali202274318}. The performance of ML-based protocols improves over time as they get trained with more data. This characteristic of ML distinguishes it from conventional routing protocols.
+
+        Deep reinforcement learning has been used in routing problems too. An agent using this technology learns the best way to forward data by trying different things and seeing what works– all while being part of a network that’s constantly shifting because its users are moving around \cite{Upadhyay2023}. This can make the network more efficient: it reduces how much overhead is needed for routing and makes the whole system work better overall.
+
+        \subsection{SDN and Architecture-Aware Routing Approaches}
+
+        The centralized controller and the global network visibility are the key enabler for SDN to support real time network management, which is particularly useful for highly dynamic networks such as vehicular networks and IoT networks. In SDN the control plane is decoupled from the forwarding plane (data plane), thus control decisions can be dynamically adjusted based on the real time network information \cite{Ali2024}.
+
+        The integration of SDN with other networking technologies has become a key research direction in the quest to boost network flexibility. For instance, architecture-aware solutions combining SDN and fog computing \cite{Wahid2022}, digital twins or edge computing have been investigated in relation to the support for mobile users. These SDN-based approaches can adapt more quickly to the changing network topology and therefore provide more reliable routing services for dense and heterogeneous networks.
+	
+
+	\section{Comparative Discussion}
+    
+	This section will compare different routing protocols that take into consideration the aspect of ‘mobility’ which is inherent in both VANET and mobile IoT. We compare routing protocols based on their ability to handle mobility, the routing overhead introduced by them, the reliability of the protocols, and the feasibility of deploying the protocols. The routing protocols discussed in this chapter are based on different design principles and hence the performance of these protocols differs widely under varying levels of network dynamics. Hence, this section compares these routing protocols so that the pros and cons of each protocol can be identified based on the routing strategies adopted by them.
+    
+    This comparison would provide an insight into how different design considerations in a routing protocol affect the performance of the network in VANET and mobile IoT, which are characterised by continuous and random movement of nodes \cite{Sohail2023}.
+
+        \subsection{Comparison Based on Mobility Handling}
+
+        Mobility handling is one key factor distinguishing vehicle and mobile IoT routing protocols from one another. This is because standard routing protocols rely on the idea of a topology. For these protocols, routes between sources and destinations are calculated and then maintained as long as it is possible to do so. However, when there is lots of mobility this can be counterproductive. The rapidly changing positions of the nodes mean that existing routes keep breaking \cite{Sirmollo2021}. The network then has to spend time and resources working out new routes for data packets to travel along (a process known as route discovery) and this can lead to an increase in packets being lost.
+
+        Position-based routing protocols are designed to optimize for mobility by using the location of the nodes rather than pre-determined paths between them. As a result, these protocols adapt more readily to changing network topology because the decision of where to forward packets is based on the location of neighboring nodes at the time of transmission \cite{Sohail2023}. The frequency at which this information changes makes position-based protocols more suitable for the highly dynamic environment of vehicular ad hoc networks. Nevertheless, position-based protocols rely heavily on location information and their performance depends on both availability and accuracy of the location information.
+
+        Prediction-based routing enhances the adaptability and responsiveness of ad hoc routing protocols by predicting the future state of the network. Prediction based routing protocols take into consideration several parameters like speed, direction, and past history of movement to predict the future state of the link. The main goal of prediction based routing protocols is to choose links which are most likely to last longer so as to minimize route failure. Predictive routing protocols are very useful in high speed vehicular ad hoc networks where links are highly unstable \cite{Wong2025}.
+
+        A variety of machine learning-based routing approaches have been proposed to adaptively handle the mobility of devices by learning from network behaviors over time. Unlike static routing methods, learning-based methods can adaptively adjust the routing decisions according to the dynamic change of network conditions and complex mobile behaviors \cite{Kandali202274318}. Hence, they can well handle the challenging mobility in dense and heterogeneous wireless networks.
+
+        Centralized and architecture-aware methods are employed in software defined networking to deal with the dynamic nature of mobile networks by maintaining a network-wide view at the central controller, which can then modify routing rules in real-time as nodes move around \cite{Ali2024}. However, such approaches also mean that all of the control infrastructure is dependent on this central controller and the latency of communications between nodes and controller can be significant.
+
+        Various routing protocols are proposed to handle the mobility in MANET. Position-based and prediction-based routing protocols are adapted quickly to the changing topology. Learning automata-based routing protocols and centralized routing protocols provide accurate routing decisions at the expense of increased complexity. Overhead, reliability, and applicability are the key performance metrics used to compare routing protocols for MANET.
+
+        \subsection{Routing Overhead and Scalability Trade-offs}
+
+        Routing overhead and scalability are important issues in mobility-aware routing protocols, particularly for large-scale vehicular and mobile IoT networks. This is because control messages are necessary for a number of functions, including route discovery, route maintenance and topology updates – all of which contribute to routing overhead. In highly mobile environments, changes to the network’s topology occur more frequently. As a result, there is an increased need for control signalling; however, this has the potential to reduce the bandwidth available for data transmission \cite{Sirmollo2021}.
+
+        The existing routing protocols, such as topology-based routing protocols, are designed such that each node maintains routing information about the entire network. However, in mobile ad-hoc networks the mobile nodes change their position quite frequently and this results in frequent changes in the routes. Consequently, in order to maintain correct routing information, the nodes have to expend significant amount of resources and as a result the routing overhead becomes quite high \cite{Sohail2023}. This might lead to a scalability problem when we have a large number of mobile nodes that are participating in the network.
+
+        Position-based routing has lower routing overhead compared to topology-based routing. This is because position-based routing does not need global route maintenance to perform forwarding. Instead, forwarding decisions can be made locally based on the positions of nodes. Hence, control message exchange for route maintenance is minimized. Position-based routing is therefore well-suited for densely populated scenarios where topology-based routing may introduce too much overhead for route maintenance \cite{Kazi2025}. However, the scalability of position-based routing protocols can be questionable in sparse scenarios where packet forwarding may fail frequently and packet recovery mechanisms lead to additional forwarding attempts \cite{Dutta2024}.
+
+        Clustering-based routing approaches are used to improve scalability. Nodes are grouped into clusters. Communication between cluster members and other nodes is managed by a cluster head which helps in reducing the number of control messages \cite{Neelima2025319}. The main disadvantage of these protocols is that, in highly mobile scenarios, cluster maintenance becomes a challenging task and a lot of overhead is generated due to the changing leadership of the clusters \cite{Marwah2022}.
+
+        Machine learning-based routing approaches may bring both computational and communication overhead. This is because the learning-based approaches rely heavily on collecting data, training a model, and making decisions based on the model \cite{Kandali202274318}. Although they can reduce unnecessary control signaling as time goes by, their scalability is limited by the complexity of the models and available computing resources \cite{Sehrawat2024735}.
+
+        Software-defined networking (SDN) detaches the network’s intelligence from the infrastructure by separating the control and data planes. The control plane is logically centralized in one or more controllers, simplifying the network control functions at each node, thereby improving the manageability of the network \cite{Ali2024}. Nevertheless, the SDN architecture has some challenges in terms of scalability. For instance, controllers have limited capacity. In addition, communication between nodes and the control plane introduces additional overhead \cite{Ramesh2026}.
+
+        Mobile IoT networks require careful balancing of routing overhead and energy consumption. Protocols developed for stationary IoT networks incur significant control overhead when they are used in mobile scenarios, resulting in more rapid depletion of nodes’ batteries \cite{Shah2021}. RPL has been modified in various ways to better support mobility, but these solutions do not always scale well to larger numbers of mobile nodes \cite{Darabkh2022}.
+
+        There are trade-offs between overhead and scalability that are common to all routing approaches. This implies that simple position-based techniques scale better in dense mobile ad hoc networks but may not provide as much control over how the network routes messages as more complex approaches that are based on topology and maintain routing tables in nodes or even in a central location. When network size and mobility increase, the importance of these trade-offs become more pronounced and the differences between existing approaches become greater.
+
+        \subsection{Reliability, Latency, and Link Stability}
+
+        Reliability is an issue in vehicle-to-vehicle (V2V) and mobile IoT networks due to the fact that they are in constant motion and links break easily. In fact, most routing protocols do not take into consideration a node’s mobility. Traditional routing protocols have many problems such as high packet loss because routes change very often. When a node is mobile, routes break more often than they would in a static network which makes delivering packets to their destination difficult. Researchers have proposed solutions that use a node’s mobility for improving the reliability of the network. By considering a node’s mobility when choosing the route that a packet will take to reach its destination, packet loss can be reduced \cite{Sirmollo2021}.
+
+        Apart from throughput, latency is another key performance indicator which is critical in safety related application of vehicular network as well as in real time IoT applications. Due to continuous movement of vehicles the delay occurred during route rediscovery and retransmission causes unacceptable delay. Therefore position based routing protocols are beneficial in such scenarios as they use local information to forward the data packet and do not wait for the global route to be established at source node which results in lower delay even in rapidly changing network topology \cite{Sohail2023}.
+
+        Link stability is a significant parameter in the study of reliability and latency. Some routing protocols have been enhanced by integrating the estimation of link stability. These protocols predict how long a link between two nodes will exist based on the mobility pattern of the nodes. Rerouting occurs less frequently when the routing protocol chooses links that have longer expected lifetimes. This improves the reliability of communication \cite{Wong2025}.
+
+        To improve the reliability as well as stability of the routing protocol, researchers have gone beyond the traditional routing techniques, and are now using more advanced intelligent techniques, which may include machine learning as well as reinforcement learning. Routing protocols that use machine learning as well as reinforcement learning are able to adapt their routing decisions according to the current network state as well as the past history of the network state. Such kind of routing protocols are better at identifying complex mobility patterns, and choosing reliable routes with minimum delay as compared to traditional routing protocols \cite{Upadhyay2023}.
+
+        Routing protocols which are aware of Quality of Service (QoS) needs of various traffic flows try to achieve a tradeoff between reliability and latency, giving higher priority to the real-time traffic. In vehicular networks, messages related to emergency and safety applications require ultra-high reliability and low latency for their dissemination. Such stringent requirements must be satisfied even in the presence of high mobility and rapidly changing network topology. In the context of vehicular networks, this problem can be addressed by utilizing QoS-aware routing protocols which differentiate between various types of network traffic based on their QoS requirements and allocate the available network resources accordingly \cite{Ali2024}.
+
+        Various routing approaches are proposed, each addressing reliability, latency and link stability differently. Simple routing schemes focus on minimal processing overhead for quick decisions, whereas intelligent ones optimize the performance taking into consideration long term information. These differences in routing techniques underscore an important tradeoff in routing protocol design for mobile ad hoc networks: responsiveness vs adaptiveness.
+
+        \subsection{Suitability for Vehicular and Mobile IoT Scenarios}
+
+        The appropriateness of a routing strategy is determined by both the application environment and network characteristics. Routing protocols for vehicular networks need to be able to adapt quickly and make decisions in real time in order to support safety and traffic management applications. This is because vehicles are moving at high speeds, the network topology changes frequently, and there are strict limits on how long messages can take to arrive at their destination \cite{Kazi2025}.
+
+        Mobile IoT networks are characterized by a heterogeneous set of devices. These devices have limited energy resources as well as computational and communication capabilities. Consequently, any proposed routing solution should take into consideration energy efficiency, low overhead for route management and long-term stability of the network. Protocols initially designed for static IoT networks may fail to satisfy the requirements of mobile environments because their performance degrades when devices move around. For this reason, enhancements must be proposed to make existing protocols mobile aware \cite{Shah2021}.
+
+        There are various routing approaches available that enhance suitability. Some examples of them are trust aware routing, quality of service (QoS) routing and optimization-based routing. In opportunistic and socially aware IoT environments, the routing decision is affected by the node’s behavior and its interaction history with other nodes. Hence, trust aware routing is essential for such environments \cite{Hasan2025}. Bio-inspired routing and optimization based routing approaches can achieve optimal performance in dynamic IoT environments. Since these approaches consider the trade-off between important parameters like delay, packet loss and resource utilization, they are preferred over traditional routing protocols \cite{J2024}.
+
+        Various new techniques integrate mobility awareness with technologies like federated learning and blockchain. By doing so, they boost the robustness and scalability of existing methods. These approaches also enhance the suitability of applications running in complex vehicular environments. They do this while ensuring secure decision-making as well as distributed learning between nodes– all without needing any central server to share data \cite{Ahmed2024}. This may be particularly important for future intelligent transport systems or when deploying vehicle-to-vehicle (V2V) and vehicle-to-infrastructure (V2I) communications on a large scale \cite{ZHAO2024328}.
+
+        Hybrid routing protocols are developed by integrating the features of multiple routing protocols to enhance the adaptability of routing protocols. The key idea of hybrid routing protocols is to exploit the advantages of both proactive and reactive routing protocols, and also incorporate the features of mobility aware routing protocols, optimizing routing protocols and learning-based routing protocols. Hybrid routing protocols are suitable for both VANETs and mobile IoT, and they can adapt dynamically according to different network scales, node mobility, and application requirements \cite{Neelima2025319}.
+
+        There is no one-size-fits-all solution when it comes to routing protocols for wireless networks. Routing in vehicular networks needs to be fast and adapt to changing circumstances; in contrast, routing in mobile IoT (Internet of Things) networks has to be energy-efficient and use as few resources as possible. So when choosing or designing a routing protocol, you have to think about the trade-offs between mobility, resources, and specific application requirements.
+
+\vspace{1\baselineskip}
+\vspace{1\baselineskip}
+
+\begin{table}[h]
+\centering
+\caption{Comparative analysis of mobility-aware routing approaches in vehicular and mobile IoT networks (Author's compilation based on existing literature \cite{Sohail2023})}
+\vspace{1\baselineskip}
+\renewcommand{\arraystretch}{1.2}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{|L{3cm}|L{2.5cm}|L{2.5cm}|L{2.5cm}|L{2.5cm}|L{2.8cm}|}
+\hline
+\textbf{Routing Approach Category} & \textbf{Mobility Handling Mechanism} & \textbf{Routing Overhead Characteristics} & \textbf{Scalability Behavior} & \textbf{Reliability and Latency Impact} & \textbf{Suitability for Application Domain} \\
+\hline
+Topology-based Routing & Maintains explicit routes and reacts after link breakage & High control overhead due to frequent route discovery & Poor scalability in dense and highly mobile environments & Low reliability and increased latency under rapid mobility & Suitable only for low-mobility or static ad hoc networks \\
+\hline
+Position-based Routing & Uses real-time geographic location for forwarding decisions & Low overhead as global routing tables are not maintained & Good scalability in dense vehicular scenarios & Moderate to high reliability with low forwarding delay & Well-suited for vehicular networks with GPS availability \\
+\hline
+Mobility Prediction-based Routing & Estimates future node movement to select stable links & Moderate overhead due to prediction computation & Moderate scalability depending on prediction accuracy & Improved reliability and reduced route disruptions & Suitable for high-speed vehicular communication environments \\
+\hline
+Machine Learning-based Routing & Learns mobility patterns and adapts routing dynamically & Moderate to high overhead due to data processing and training & Scalability depends on model complexity and resource availability & High reliability with adaptive latency control & Applicable to intelligent vehicular and heterogeneous mobile IoT networks \\
+\hline
+SDN-based Routing & Centralized or logically centralized mobility management & Control plane communication overhead between nodes and controller & High scalability with adequate infrastructure support & High reliability with coordinated routing decisions & Suitable for infrastructure-supported vehicular and IoT deployments \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1.05\textwidth]{Figure 1.png}
+    \caption{Classification of mobility-aware routing approaches for vehicular and mobile IoT networks (Author’s representation inspired by routing taxonomies in existing literature \cite{Sohail2023})}
+    \label{fig:classification_routing}
+\end{figure}
+
+    \section{Practical Insights and Use Cases}
+
+    This section outlines the practical application of mobility-aware routing schemes in vehicular and mobile IoT environments, and considers the challenges associated with real-world implementation such as varying levels of node mobility, limited resources and infrastructure. It explores a range of mobility-aware routing solutions in the context of specific applications, and identifies the benefits of adopting mobility-aware routing strategies in meeting the communication requirements of dynamic, heterogeneous networks \cite{Dutta2024}.
+
+        \subsection{Mobility-Aware Routing in Intelligent Transportation Systems}
+
+        Intelligent transportation systems (ITS) require efficient and reliable real-time communication among vehicles, the infrastructure, and control centers. Such communication enables a range of ITS applications, including collision avoidance, traffic congestion management, and emergency alerts. A key challenge for ITS is the highly dynamic network environment caused by fast-moving vehicles. To address this issue, ITS needs a dynamic routing protocol that can adapt well to changing network topologies and ensure timely and reliable data delivery \cite{Kazi2025}.
+
+        Mobility-aware routing is an important component in the VANET environment. It takes into consideration several parameters including but not limited to vehicle position, speed, and direction of travel. This information is continuously used to enhance routing protocol to adapt quickly to the highly dynamic VANET environment. By adapting quickly to this environment, the frequency of route breaks can be reduced which in turn will increase the packet delivery ratio. In particular, safety-related messages have strict latency requirements that need to be met in order to ensure reliable communications \cite{Sohail2023}.
+
+        In urban areas, the number of vehicles and their mobility varies throughout the day, resulting in a dynamic change in network topology. Traditional routing protocols may fail to provide continuous connectivity in such scenarios. Thus, to ensure continuous network access, there is a need to design and develop a smart routing protocol that takes into consideration the road map and traffic information apart from node position and velocity. This will facilitate continuous internet access even during rush hour traffic or an unexpected traffic jam \cite{Kazi2025}.
+
+        \subsection{Applications in Smart Cities and Urban IoT Environments}
+
+        Smart cities are characterised by the presence of numerous interconnected devices and systems. These are used to provide various services, including, but not limited to, traffic management, environmental monitoring, public safety, and infrastructure management. Since a considerable number of these devices are mobile (or are attached to moving objects), smart city applications are subject to highly dynamic network conditions. It is therefore necessary to develop smart city network protocols and applications that take these dynamics into account; for example, by implementing a mobility-aware routing technique that adapts the routes used for data transmission in accordance with changing node locations and urban mobility patterns \cite{Dutta2024}.
+
+        In an urban IoT setup, one will have to deal with diverse sets of devices including vehicles, roadside units, sensors and personal mobile devices each having different requirements in terms of communication range, data rates and energy constraints. To efficiently handle such a heterogeneous setup consisting of highly mobile nodes in a dense and interfered environment like an urban area, routing strategy must be aware of both node mobility and context of the environment which is very crucial in selecting a stable and reliable path for data communication between the mobile nodes \cite{Shah2021}.
+
+        Mobility-aware routing is key to efficient data collection and dissemination in smart cities. This is because mobile sensors can send information via routes that change in real time to edge or fog nodes near them. Doing so lowers latency, as there is less need to send information back and forth over long distances; it also means there will be less strain on central infrastructure. The result: better-suited solutions for providing IoT services in densely populated areas that need to respond quickly–a major goal when building a smart city \cite{Ali2024}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1.00\textwidth]{Figure 2.png}
+    \caption{Mobility-aware routing in smart transportation and mobile IoT environments illustrating layered interaction among vehicular networks, mobile IoT devices, and smart city infrastructure (Author’s representation adapted from basic VANET architecture concepts)}
+    \label{fig:mobility_iot_usecase}
+\end{figure}
+
+        \subsection{Energy and Resource Considerations in Mobile IoT Deployments}
+
+        Mobile IoT devices are often subject to strict constraints relating to battery power, processing capability and communication range. When devices are highly mobile, the characteristics of the network change frequently. An adaptive routing protocol is therefore needed to accommodate these changes whilst minimising the amount of energy consumed by extra control messages. Traditional routing protocols are not suitable as they can lead to the selection of unstable routes (routes that change frequently) and this can have a negative impact on both the lifetime of the device and the overall network. Mobility-aware routing protocols have been proposed to address this issue \cite{Shah2021}.
+
+        Routing decision in Mobile IoT environments must take into consideration the trade-off between handling the nodes’ mobility and being resource efficient in terms of the number of updates, retransmissions etc. This is of great importance especially in battery operated devices which might be deployed in large numbers. Consequently, lightweight routing decisions are more viable in this context \cite{Darabkh2022}.
+
+        There have been numerous studies on routing protocols that employ optimization techniques in order to improve the network's energy efficiency while taking into consideration its mobility. Some examples of optimization-based routing protocols are those that use bio-inspired and heuristic techniques; these protocols try to find the best route from source to destination by taking into account the energy efficiency as well as delay and reliability constraints. When the application requires sustainability over a longer period and energy awareness is a crucial concern (as is the case with most IoT applications where devices are mobile), such bio-inspired and heuristic approaches prove useful in selecting the optimal path \cite{J2024}.
+
+        \subsection{Design Considerations for Real-World Deployment}
+
+        When deploying mobility-aware routing protocols in real-world environments, it is important to consider the scale of the network, the mobility patterns of the vehicles and whether there will be any infrastructure available. In urban environments there may be roadside units that can aid routing decisions, whereas in highway scenarios this may not be available and so vehicles may have to rely on vehicle-to-vehicle communication. Therefore it is important to match the routing protocol to the specific environment in which it will be deployed, taking into account the mobility patterns of vehicles and the level of infrastructure that will be available \cite{Kazi2025}.
+
+        Scalability is one of the important considerations while designing a routing protocol. This is especially true in case of dense vehicular and urban IoT networks where a large number of nodes may be present. The performance of routing protocol should not degrade with an increase in the number of nodes. Specifically, control overhead should not increase with an increase in the number of nodes. Also, there should not be any centralized point of failure that may affect the performance of routing protocol. Hence, protocols that work on distributed decision making and hierarchical structure may work better in large scale mobile IoT environments having frequent changing topology \cite{Wahid2022}.
+
+        For the long-term functionality of the routing protocol it is important that the protocol is both reliable and robust. This is because real-world networks are prone to unforeseen events such as node failures, interference with communications, and sudden changes in the network's structure. Adaptive protocols which incorporate learning or redundancy are accordingly more suitable than non adaptive ones as they can maintain network functionality despite the presence of such disruptions \cite{Upadhyay2023}.
+
+        The deployment of any mobility-aware routing protocol is dependent on the performance of the protocol under consideration. However, since performance alone cannot guarantee successful deployment, routing protocols must also consider the restrictions placed on a network’s operation. When designing or selecting a mobility-aware routing protocol for a specific application, it is important to take into consideration the level of node mobility, the capabilities of the wireless mobile devices employed, and the specific application requirements to ensure reliable and sustainable network operation \cite{Ali2024}.
+
+
+\begin{table}[h]
+\centering
+\caption{Mapping of mobility-aware routing approaches to practical application scenarios (Author's compilation)}
+\vspace{1\baselineskip}
+\renewcommand{\arraystretch}{1.2}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{|L{3.5cm}|L{3.5cm}|L{3.5cm}|L{4cm}|}
+\hline
+\textbf{Application Scenario} & \textbf{Network Type} & \textbf{Mobility Characteristics} & \textbf{Key Routing Requirements} \\
+\hline
+Intelligent Transportation Systems & Vehicular Ad Hoc Networks & High-speed vehicle movement with frequent topology changes & Low latency, fast route adaptation, and high reliability for safety messages \\
+\hline
+Smart City Traffic and Infrastructure Monitoring & Hybrid vehicular and urban IoT networks & Mixed mobility with vehicles, roadside units, and mobile sensors & Scalability, context awareness, and stable data dissemination \\
+\hline
+Mobile Environmental and Urban Sensing & Mobile Internet of Things & Moderate mobility with energy-constrained devices & Energy efficiency, lightweight routing, and tolerance to intermittent connectivity \\
+\hline
+Emergency and Disaster Response Systems & Opportunistic vehicular and mobile IoT networks & Unpredictable and dynamic mobility patterns & Robust routing, quick recovery from link failures, and reliable message delivery \\
+\hline
+Connected Healthcare and Wearable Monitoring & Mobile IoT networks with personal devices & Human-centric mobility with frequent short-range movement & Reliable data delivery, low energy consumption, and support for intermittent connectivity \\
+\hline
+Logistics and Fleet Management Systems & Vehicular and mobile IoT networks & Predictable but continuous node movement over wide areas & Stable routing, scalability across large regions, and efficient data aggregation \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+
+	
+
+	\section{Challenges and Open Issues}
+
+    Although there has been substantial progress in the area of mobility-aware routing for vehicular and mobile IoT networks, there still exist many challenges and open research issues that are needed to be addressed in order to provide efficient and reliable routing. Some of the main challenges that affect the performance of the routing protocols in such networks are the high node mobility, scalability issue due to large network size, constraints in network resources, and security concerns. To enable robust and scalable communication in real-world applications, it is necessary to address these challenges. In this section, we will highlight the major challenges and open issues that need further research and investigation to improve the existing mobility-aware routing protocols for mobile IoT networks and vehicular networks \cite{Sohail2023}.
+
+        \subsection{Mobility-Induced Link Instability and Route Breakage}
+
+        One of the most challenging issues in vehicular networks and mobile IoT environments is the constant changing of the network topology due to the movement of the nodes. Indeed, the high speed of vehicles, and their unpredictable mobility pattern, lead to a continuous breaking of communication links. Even though a considerable amount of research has been devoted to propose routing strategies for mobile networks that try to maintain active routes longer (e. g., those based on the mobility pattern of nodes), such strategies may fail to provide stable routes under certain circumstances, especially when nodes are sparse or moving really fast \cite{Sirmollo2021}.
+
+        Accurately predicting node movement is difficult due to variations in driving behavior, traffic conditions, and environmental factors. Incorrect estimation of the mobility model results in incorrect routing decisions which causes increased packet loss and affects the reliability of communication. Therefore achieving reliable communication in the presence of diverse mobility is still an open issue for research as stated in ref \cite{Wong2025}.
+
+
+        \subsection{Scalability and Network Density Challenges}
+
+        In dense vehicular and urban IoT environments, scalability becomes a major issue due to the large number of nodes competing for limited wireless resources. As the network density increases, the routing protocols need to handle more control and data traffic messages. This may lead to increased levels of congestion and a decrease in network performance. Even though existing solutions (most of which are mobility aware) perform well when the network size is small, they will have serious scalability issues when applied to a large-scale network \cite{Dutta2024}.
+
+        Apart from density, the scalability of VANETs is also affected by the heterogeneity of the network. In real-world scenarios, different types of devices (with varying communication capabilities) coexist in the network. For instance, VANETs may need to operate with other wireless networks such as mobile IoT devices that have different characteristics in terms of mobility. Hence, designing efficient routing protocols that take into consideration varying levels of node mobility as well as the presence of different types of nodes remains an open research issue \cite{Wahid2022}.
+
+        \subsection{Resource Constraints and Energy Efficiency Issues}
+
+        Mobile IoT devices are constrained by limited resources such as battery power, processing capability, and memory. Routing protocols that depend heavily on control information exchanges or complex computations can be detrimental to the energy efficiency of these devices. This presents a challenge for designers of routing protocols: they must balance the level of sophistication in their protocols with the need to conserve energy. Meeting this challenge is particularly important in deployments that consist of large numbers of mobile devices \cite{Shah2021}.
+
+        Advanced routing protocols that employ machine learning or optimization algorithms have high computational overhead although they improve routing flexibility. It is debatable that such protocols can be used on devices with limited resources such as batteries, processing speed, and memory. Hence, it is important to develop lightweight routing protocols that are both energy aware and support node mobility. This is still an open issue for researchers as mentioned in \cite{J2024}.
+
+        \subsection{Security, Privacy, and Trust Management Challenges}
+
+        Security and privacy are crucial in mobile and IoT networks, particularly those involving vehicles. This is because the wireless communications environment is open and constantly changing– presenting opportunities for attackers to exploit weaknesses. Indeed, malicious nodes may take advantage of a system’s mobility or disrupt its routing protocols; they might also inject false data, cause routes to be broken (or both), or launch a denial-of-service attack. Finding ways to ensure reliable and trustworthy routing information despite these challenges remains an important task for researchers: there have been few studies so far into secure routing in highly mobile networks \cite{Ahmed2024}.
+
+        Privacy preservation is an important issue in routing protocols because they rely on location and mobility information of nodes. How to preserve privacy while ensuring the performance of mobility-aware routing protocols is a challenging problem. Although some works have been conducted by utilizing trust models and blockchain technologies, it remains uncertain whether these solutions can be applied in real time in highly mobile environments \cite{Hasan2025}.
+
+	\section{Future Directions}
+
+    Future research in the area of mobility-aware routing for mobile IoT and vehicular networks should be directed towards making these networks more adaptable, scalable and robust in view of their ever changing nature. To this end, researchers are exploring new technologies such as Artificial Intelligence (AI), Software Defined Networking (SDN) and collaborative learning frameworks to overcome some of the limitations associated with existing schemes. This section highlights possible future research directions for enhancing routing efficiency in mobile IoT and vehicular networks which would be vital in the realisation of next generation mobile networks as described in \cite{Saoud2024959}.
+
+        \subsection{AI-Driven and Learning-Based Mobility-Aware Routing}
+
+        In the future, artificial intelligence (AI) will be crucial for developing mobility-aware routing protocols. Indeed, thanks to machine learning (ML) the routing protocol will be able to learn from the history of nodes mobility and network dynamics. The integration of ML techniques in the routing protocol will enhance the protocol ability to make accurate decision in real-time. Although the traditional protocol can work well in simple mobility scenario, they may fail to work efficiently in complex mobility scenario such as the one characterizing urban and dense vehicular network. Therefore, ML-based protocol will represent a valuable candidate that can fill the gap in this context thanks to its ability to manage non-linear problems \cite{Kandali202274318}.
+
+        Deep reinforcement learning is getting more attention as it is very useful for routing optimization problems in highly dynamic networks. The main reason behind this is that deep reinforcement learning agents can learn routing policies which can balance between low latency, high reliability and low overhead via trial and error interactions with their environment. In the future it is expected that there will be research focus on how to make these methods learn more efficiently and require less learning through trial and error (complexity) so that these techniques can be applicable to real time systems like mobile IoT and vehicular networks \cite{Upadhyay2023}.
+
+        \subsection{Integration of Software-Defined Networking and Edge Intelligence}
+
+        Software-defined networking has the potential to improve the performance of routing protocols in mobile networks, where the need for adaptive routing decisions is high and such decisions must be made in a coordinated manner. While SDN benefits from centralised control over the network this does not always translate into low-latency control. However, if it is used in conjunction with either edge computing or fog computing this could potentially allow the advantages of centralised control to be combined with low-latency decision making by distributing decision making functions closer to the edge of the network. This would clearly have benefits from a control latency perspective \cite{Ali2024}.
+
+        Thanks to its ability to process information in real time near the network edge, edge intelligence will be able to provide mobility-aware routing. Edge computing allows the computational load to be offloaded onto the edge devices themselves, which enables the system to react quickly to changing mobility patterns by updating its routing decisions on the fly. In the future, researchers will focus their attention on creating control planes that can support scalable, low-latency and reliable networks for both vehicular and IoT applications that make use of SDNs \cite{Ramesh2026}.
+
+        \subsection{Secure and Collaborative Routing Using Federated and Blockchain-Based Approaches}
+
+        Next-generation mobility-aware routing protocols will have to focus on both security and privacy as well as performance. Recent studies on federated learning provide valuable insight into how these requirements can be met: by enabling nodes in a network to train machine learning models collaboratively without sharing raw data, federated learning presents an exciting opportunity for developing novel protocols that combine strong security guarantees with high levels of network performance \cite{Ahmed2024}.
+
+        It is anticipated that blockchain technology will make a contribution to the area of routing protocols by increasing the level of trust and security associated with the decisions made by routers. This will be achieved through the provision of a framework that operates in a decentralized manner and is resistant to tampering, thereby protecting the integrity of data and providing evidence of transactions that have taken place. However, prior to the widespread adoption of blockchain-based routing protocols in a highly dynamic environment where nodes are mobile and have limited resources, it will be necessary to carry out further research into ways of reducing both computational and communication overheads \cite{ZHAO2024328}.
+
+        \subsection{Cross-Domain Convergence for Vehicular and Mobile IoT Networks}
+
+        As vehicular networks and mobile IoT systems become more prevalent, there is an increasing need for research into how they can be combined. This would create a single framework which enables easier communication between different types of devices. Cross-domain routing solutions will be key to this: by allowing high-speed vehicles and low-power mobile IoT devices to communicate seamlessly with one another (and with stationary nodes), these systems could make a real difference when it comes to building smart cities or providing services related to intelligent transport \cite{Dutta2024}.
+
+        Developing unified mobility-aware routing frameworks is crucial if we are to provide support for a range of different mobility patterns device capabilities and application requirements. Future work will focus on developing flexible routing architectures that can adapt dynamically to a range of different scenarios while still managing to meet specific performance guarantees. The development of such ‘converged’ architectures represents an important research challenge in achieving scalable integrated mobile networks \cite{Wahid2022}.
+	
+
+	\section{Conclusion}
+
+    This chapter provides a detailed overview of the state of the art routing techniques which take into account the mobility factor in Vehicular as well as Mobile IoT networks. We started with explaining how mobility is an integral part of wireless networks and the challenges it poses for the traditional routing protocols designed keeping static networks in mind. We then delved deep into discussing various routing approaches, specifically position-based, prediction-based, learning-based and software-defined, to comprehend how mobility can be used to improve the performance of the routing protocol in high mobility scenarios.
+
+    A comparative discussion on various routing protocol was carried out considering the impact of their design on the mobility, scalability, reliability as well as adaptability to the new environment. Practical scenarios in which mobility aware routing protocols can be useful were also discussed along with possible applications such as intelligent transportation system (ITS), smart city and mobile IoT. The article also highlighted potential challenges like link instability, scalability, limited resource, security and so on, the future work in this area should address.
+
+    The future directions of routing protocols include many emerging technologies such as artificial intelligence, edge intelligence, secure collaborative learning and cross-domain convergence. Mobility-aware routing protocols will continue to be important for reliable, efficient and scalable communication in vehicular networks and mobile IoT. Therefore, it is crucial to address existing and future challenges through developing intelligent, adaptive and secure routing frameworks to support the ever-increasing demand for smart transportation and connected cities.
+	
+
+	\bibliographystyle{plain}
+	\bibliography{references}
+	
+\end{document}
